@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservations - Restaurant Management</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f6fa;
+            color: #222;
+        }
+
+        header {
+            background: #222;
+            color: white;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .title h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .title p {
+            color: #666;
+        }
+
+        .reservation-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .reservation-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .reservation-icon {
+            font-size: 40px;
+        }
+
+        .reservation-info {
+            flex: 1;
+        }
+
+        .reservation-info h3 {
+            margin-bottom: 12px;
+            font-size: 21px;
+        }
+
+        .reservation-info p {
+            color: #555;
+            margin: 6px 0;
+        }
+
+        .status {
+            padding: 8px 15px;
+            border-radius: 20px;
+            background: #e8f5e9;
+            color: #2e7d32;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .empty {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            color: #666;
+        }
+
+        footer {
+            margin-top: 50px;
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .reservation-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🍽️ Restaurant Management</h1>
+
+    <nav>
+        <a href="/home/">Home</a>
+        <a href="/menu/">Menu</a>
+        <a href="/restaurants-page/">Restaurants</a>
+        <a href="/tables-page/">Tables</a>
+        <a href="/admin/">Admin</a>
+    </nav>
+</header>
+
+
+<div class="container">
+
+    <div class="title">
+        <h2>📅 Reservations</h2>
+        <p>Manage customer table reservations</p>
+    </div>
+
+    {% if reservations %}
+
+        <div class="reservation-list">
+
+            {% for reservation in reservations %}
+
+                <div class="reservation-card">
+
+                    <div class="reservation-icon">
+                        📅
+                    </div>
+
+                    <div class="reservation-info">
+
+                        <h3>{{ reservation.customer_name }}</h3>
+
+                        <p>
+                            🪑 Table {{ reservation.table.table_number }}
+                        </p>
+
+                        <p>
+                            📞 {{ reservation.customer_phone }}
+                        </p>
+
+                        <p>
+                            📆 {{ reservation.reservation_date }}
+                        </p>
+
+                        <p>
+                            🕐 {{ reservation.reservation_time }}
+                        </p>
+
+                        <p>
+                            👥 {{ reservation.number_of_guests }} Guests
+                        </p>
+
+                    </div>
+
+                    <div>
+                        <span class="status">
+                            {{ reservation.status }}
+                        </span>
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty">
+            <h3>No Reservations Found</h3>
+            <p>Please add a reservation from the Admin Panel.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+<footer>
+    <p>© 2026 Restaurant Management System</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurants</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f6fa;
+            color: #222;
+        }
+
+        header {
+            background: #222;
+            color: white;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .title h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .title p {
+            color: #666;
+        }
+
+        .restaurant-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .restaurant-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+
+        .restaurant-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .restaurant-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .restaurant-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .restaurant-card p {
+            margin: 8px 0;
+            color: #555;
+        }
+
+        .empty {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            color: #666;
+        }
+
+        footer {
+            margin-top: 50px;
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .restaurant-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .restaurant-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🍽️ Restaurant Management</h1>
+
+    <nav>
+        <a href="/home/">Home</a>
+        <a href="/menu/">Menu</a>
+        <a href="/admin/">Admin</a>
+    </nav>
+</header>
+
+
+<div class="container">
+
+    <div class="title">
+        <h2>Our Restaurants</h2>
+        <p>Manage and explore restaurant information</p>
+    </div>
+
+    {% if restaurants %}
+
+        <div class="restaurant-grid">
+
+            {% for restaurant in restaurants %}
+
+                <div class="restaurant-card">
+
+                    <div class="restaurant-icon">🍴</div>
+
+                    <h3>{{ restaurant.name }}</h3>
+
+                    <p>📍 {{ restaurant.address }}</p>
+
+                    <p>📞 {{ restaurant.phone }}</p>
+
+                    <p>✉️ {{ restaurant.email }}</p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty">
+            <h3>No restaurants found</h3>
+            <p>Please add a restaurant from the Admin Panel.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+<footer>
+    <p>© 2026 Restaurant Management System</p>
+</footer>
+
+</body>
+</html>
